@@ -1,0 +1,36 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - staging
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Dependencies
+      run: |
+        pip install -r requirements.txt || true
+
+    - name: Build Frontend
+      run: |
+        echo "Build step placeholder"
+
+    - name: Deploy to EC2
+      run: |
+        echo "Simulated deployment to EC2 (Gunicorn + Nginx)"
+
+    - name: Upload Static Files to S3
+      run: |
+        echo "Simulated S3 upload"
